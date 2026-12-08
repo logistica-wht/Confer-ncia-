@@ -1136,7 +1136,7 @@ async function cfMarca(n,v){const r=CF.rom.find(x=>x.protocolo===CF.sel);r.itens
 
 async function cfObs(n,t){const r=CF.rom.find(x=>x.protocolo===CF.sel);r.itens[n].obs=t;await cfSave('conf_romaneios',r,'protocolo');}
 
-async function cfScanOk(el){const r=CF.rom.find(x=>x.protocolo===CF.sel);const v=el.value.trim();if(!v)return;const n=r.itens.findIndex(i=>String(i.pallet)===v);
+async function cfScanOk(el){const r=CF.rom.find(x=>x.protocolo===CF.sel);const v=el.value.trim();if(!v)return;const n=r.itens.findIndex(i=>String(i.pallet)===v||(i.udm&&i.produto&&String(i.produto)===v));
 if(n>=0){cfMarca(n,true);return;}
 const t=r.itens.find(i=>i.pallet_orig&&String(i.pallet_orig)===v);
 if(t){alert('O pallet '+v+' foi trocado pelo pallet '+t.pallet+'.');el.value='';return;}

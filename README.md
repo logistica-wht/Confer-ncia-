@@ -41,7 +41,7 @@ Dois sites estáticos ligados ao **mesmo banco Supabase**:
 - O login de administrador e o de conferente são verificados no próprio navegador e as tabelas liberam acesso ao papel `anon`. Isso atende a um uso interno, mas qualquer pessoa com a URL e a chave consegue ler/gravar. Para endurecer, o próximo passo é migrar o login para o Supabase Auth e restringir as políticas RLS.
 - Ao alterar os HTML, aumente `VERSAO` em `sw.js` (ex.: `wheaton-v4`) para forçar a atualização nos aparelhos.
 
-## Novidades desta versão (v3)
+## Novidades desta versão (v4)
 - Removido do agendamento o aviso de horário operacional, capacidade, travas e antecedência (as regras continuam valendo no sistema) e o texto do rodapé.
 - Conferência Digital: o mesmo PDF de pedido não pode ser incluído mais de uma vez; quando o protocolo é finalizado, o PDF do pedido é excluído automaticamente.
 - O SQL cria a coluna `pdf_info` em `conf_romaneios` (guarda cliente/transportadora do pedido, que é excluído ao finalizar). Se o banco já existe, basta rodar o SQL de novo.
@@ -53,3 +53,4 @@ Dois sites estáticos ligados ao **mesmo banco Supabase**:
 - Na conferência, cada produto é uma linha (o código do produto ocupa o lugar do pallet, e pode ser digitado/lido no campo de leitura), com OK/observação e assinatura do motorista como nos demais pedidos. O romaneio finalizado sai com UDM = CX.
 - Rode o SQL de novo no Supabase (novas colunas `cidade`, `uf`, `cubagem`, `formato`).
 - Aceita o PDF "Romaneio de Carga" (Alcis RLS125, pedido com "R" na frente, ex.: R125675/1) como Mapa de Preparação: basta colocá-lo na mesma pasta dos demais PDFs. A conferência é feita item a item pelo código do produto.
+- O Romaneio de Carga também é lido quando a carga é só número com sub (ex.: 1995755/7), traz o número do pallet e a quantidade separada (Qtd SEP) e não tem nome de cliente (usa o código, ex.: DC3). O pallet do PDF vira o código para conferir; se o PDF não trouxer pallet, vale o código do produto.
