@@ -520,6 +520,42 @@ footer span{opacity:1}
 <meta name="mobile-web-app-capable" content="yes">
 <link rel="apple-touch-icon" href="icon-192.png">
 <link rel="icon" type="image/png" href="icon-192.png">
+<style id="ajuste-toque">
+/* Celular e tablet: textos, botões e campos maiores */
+@media (max-width:1100px),(pointer:coarse){
+ body{font-size:17px}
+ .container{width:min(1250px,95%)}
+ .header-title strong{font-size:18px}
+ .header-title span{font-size:14px}
+ .btn,.header-buttons .btn{font-size:16px;min-height:52px;padding:13px 22px}
+ .btn-small{font-size:15px;min-height:46px;padding:9px 18px}
+ .nav-tab{font-size:16px;min-height:50px;padding:12px 18px}
+ .time{font-size:17px;padding:16px 6px}
+ label{font-size:15px}
+ input,select,textarea{font-size:17px;min-height:54px;padding:14px 16px}
+ input[type=checkbox],input[type=radio]{width:26px;height:26px;min-height:26px;padding:0}
+ .card-header p,.login-box p,.login-error,.cancel-confirm,.summary-row,.alert{font-size:15px}
+ table{font-size:16px}
+ th{font-size:13px;padding:14px}
+ td{padding:14px}
+ .status{font-size:13px;padding:7px 13px}
+ .kpi span{font-size:13px}
+ .kpi strong{font-size:30px}
+ .perfil-badge{font-size:14px}
+ .access-card strong{font-size:14px}
+ .access-card span{font-size:13px}
+ footer,footer strong{font-size:14px}
+ small{font-size:13px!important}
+ [style*="font-size:11px"],[style*="font-size:12px"]{font-size:14px!important}
+ [style*="font-size:13px"]{font-size:15px!important}
+ [style*="font-size:14px"]{font-size:16px!important}
+}
+@media (max-width:600px){
+ body{font-size:18px}
+ .header-buttons .btn{font-size:15px;min-height:48px}
+ .nav-tab{font-size:16px}
+}
+</style>
 </head>
 
 <body>
