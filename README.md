@@ -7,6 +7,7 @@ Dois sites estáticos ligados ao **mesmo banco Supabase**:
 | `index.html` | Transportadora e Administrador | Agendamento, fila, administração da conferência, romaneios finalizados (NF + certificado) e PDF |
 | `conferente.html` | Conferentes | Login, senha da fila, check-list de embarque, romaneio digital e assinatura do motorista |
 | `config.js` | — | URL e chave **publishable** do Supabase |
+| `fundo.jpg`, `fundo-alto.jpg`, `fundo-largo.jpg` | — | Imagem de fundo (retrato, celular comprido e tela larga); o navegador escolhe sozinho |
 | `supabase/conferencia_supabase.sql` | — | Cria todas as tabelas e permissões |
 | `manifest.webmanifest`, `conferente.webmanifest`, `sw.js`, `icon-*.png` | — | Instalação como aplicativo (PWA) |
 | `.github/workflows/pages.yml` | — | Publica automaticamente no GitHub Pages |
@@ -41,7 +42,7 @@ Dois sites estáticos ligados ao **mesmo banco Supabase**:
 - O login de administrador e o de conferente são verificados no próprio navegador e as tabelas liberam acesso ao papel `anon`. Isso atende a um uso interno, mas qualquer pessoa com a URL e a chave consegue ler/gravar. Para endurecer, o próximo passo é migrar o login para o Supabase Auth e restringir as políticas RLS.
 - Ao alterar os HTML, aumente `VERSAO` em `sw.js` (ex.: `wheaton-v4`) para forçar a atualização nos aparelhos.
 
-## Novidades desta versão (v4)
+## Novidades desta versão (v6)
 - Removido do agendamento o aviso de horário operacional, capacidade, travas e antecedência (as regras continuam valendo no sistema) e o texto do rodapé.
 - Conferência Digital: o mesmo PDF de pedido não pode ser incluído mais de uma vez; quando o protocolo é finalizado, o PDF do pedido é excluído automaticamente.
 - O SQL cria a coluna `pdf_info` em `conf_romaneios` (guarda cliente/transportadora do pedido, que é excluído ao finalizar). Se o banco já existe, basta rodar o SQL de novo.
@@ -54,3 +55,6 @@ Dois sites estáticos ligados ao **mesmo banco Supabase**:
 - Rode o SQL de novo no Supabase (novas colunas `cidade`, `uf`, `cubagem`, `formato`).
 - Aceita o PDF "Romaneio de Carga" (Alcis RLS125, pedido com "R" na frente, ex.: R125675/1) como Mapa de Preparação: basta colocá-lo na mesma pasta dos demais PDFs. A conferência é feita item a item pelo código do produto.
 - O Romaneio de Carga também é lido quando a carga é só número com sub (ex.: 1995755/7), traz o número do pallet e a quantidade separada (Qtd SEP) e não tem nome de cliente (usa o código, ex.: DC3). O pallet do PDF vira o código para conferir; se o PDF não trouxer pallet, vale o código do produto.
+- Layout para celular e tablet: textos, botões, abas, campos e tabelas maiores (bloco `ajuste-toque` no fim do `<head>` dos dois HTMLs; para ajustar o tamanho, mude os valores de `font-size` ali).
+- Fundo com a imagem Wheaton Logística em todas as telas (login, portal e conferente). O sistema escolhe sozinho a versão certa da imagem: `fundo-alto.jpg` (celular em pé), `fundo.jpg` (tablet em pé) e `fundo-largo.jpg` (computador e telas deitadas). Cartões e menus em vidro translúcido para leitura.
+- Para trocar a imagem no futuro, substitua os três arquivos `fundo*.jpg` mantendo os nomes.
