@@ -592,6 +592,12 @@ footer{background:rgba(255,255,255,.86)!important;-webkit-backdrop-filter:blur(1
   .login-overlay{padding-top:70px!important}
 }
 </style>
+<style id="painel-simples">
+.dashboard-grid.dashboard-simples{grid-template-columns:repeat(2,minmax(0,1fr));max-width:520px}
+.muted-hora{display:inline-block;margin-left:6px;padding:2px 9px;border-radius:999px;background:var(--blue-light);color:var(--blue-dark);font-weight:700;font-size:.9em}
+#dashboard .filters{display:grid;grid-template-columns:2fr 1fr 1.4fr auto;gap:12px;align-items:center}
+@media (max-width:760px){#dashboard .filters{grid-template-columns:1fr}}
+</style>
 </head>
 
 <body>
@@ -1231,96 +1237,24 @@ class="cancel-result">
 
 <section id="dashboard" class="page">
 
-<div class="dashboard-grid">
+<div class="dashboard-grid dashboard-simples">
 
 <div class="kpi">
-
-<span>
-TOTAL
-</span>
-
-<strong id="kpiTotal">
-0
-</strong>
-
-</div>
-
-
-<div class="kpi">
-
 <span>
 SOLICITADOS
 </span>
-
 <strong id="kpiSolicitado">
 0
 </strong>
-
 </div>
 
-
-<div class="kpi">
-
+<div class="kpi green">
 <span>
 CONFIRMADOS
 </span>
-
 <strong id="kpiConfirmado">
 0
 </strong>
-
-</div>
-
-
-<div class="kpi">
-
-<span>
-CHEGARAM
-</span>
-
-<strong id="kpiChegou">
-0
-</strong>
-
-</div>
-
-
-<div class="kpi orange">
-
-<span>
-EM CARREGAMENTO
-</span>
-
-<strong id="kpiCarregando">
-0
-</strong>
-
-</div>
-
-
-<div class="kpi green">
-
-<span>
-FINALIZADOS
-</span>
-
-<strong id="kpiFinalizado">
-0
-</strong>
-
-</div>
-
-
-<div class="kpi red">
-
-<span>
-CANCELADOS
-</span>
-
-<strong id="kpiCancelado">
-0
-</strong>
-
 </div>
 
 </div>
@@ -1335,7 +1269,7 @@ Painel Operacional
 </h2>
 
 <p>
-Controle de agendamentos e cancelamentos.
+Coletas solicitadas e confirmadas.
 </p>
 
 </div>
@@ -1362,7 +1296,7 @@ id="filtroStatus"
 onchange="renderTabela()">
 
 <option value="">
-Todos os status
+Solicitados e confirmados
 </option>
 
 <option>
@@ -1373,20 +1307,8 @@ Solicitado
 Confirmado
 </option>
 
-<option>
-Chegou
-</option>
-
-<option>
-Em Carregamento
-</option>
-
-<option>
-Finalizado
-</option>
-
-<option>
-Cancelado
+<option value="__todos">
+Ver todos os status
 </option>
 
 </select>
@@ -1418,11 +1340,7 @@ Protocolo
 </th>
 
 <th>
-Data
-</th>
-
-<th>
-Horário
+Data / Horário
 </th>
 
 <th>
@@ -1430,19 +1348,7 @@ Transportadora
 </th>
 
 <th>
-Motorista
-</th>
-
-<th>
 Placa
-</th>
-
-<th>
-Cliente
-</th>
-
-<th>
-Ordem
 </th>
 
 <th>
@@ -1450,7 +1356,6 @@ Status
 </th>
 
 <th>
-Ações
 </th>
 
 </tr>
@@ -2764,7 +2669,7 @@ i.ordem
 
 &&
 
-(!status || i.status===status)
+(status==="__todos" || (!status ? (i.status==="Solicitado" || i.status==="Confirmado") : i.status===status))
 
 );
 
@@ -2798,11 +2703,7 @@ tr.innerHTML=`
 </td>
 
 <td>
-${formatarData(i.data)}
-</td>
-
-<td>
-${esc(i.horario)}
+${formatarData(i.data)} <span class="muted-hora">${esc(i.horario)}</span>
 </td>
 
 <td>
@@ -2810,19 +2711,7 @@ ${esc(i.transportadora)}
 </td>
 
 <td>
-${esc(i.motorista)}
-</td>
-
-<td>
 ${esc(i.placa)}
-</td>
-
-<td>
-${esc(i.cliente)}
-</td>
-
-<td>
-${esc(i.ordem)}
 </td>
 
 <td>
@@ -2885,13 +2774,8 @@ return d
 function atualizarKPIs(){
   const d=obterDados();
   const valores={
-    kpiTotal:d.length,
     kpiSolicitado:d.filter(i=>i.status==="Solicitado").length,
-    kpiConfirmado:d.filter(i=>i.status==="Confirmado").length,
-    kpiChegou:d.filter(i=>i.status==="Chegou").length,
-    kpiCarregando:d.filter(i=>i.status==="Em Carregamento").length,
-    kpiFinalizado:d.filter(i=>i.status==="Finalizado").length,
-    kpiCancelado:d.filter(i=>i.status==="Cancelado").length
+    kpiConfirmado:d.filter(i=>i.status==="Confirmado").length
   };
   Object.entries(valores).forEach(([id,v])=>{
     const el=document.getElementById(id);
