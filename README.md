@@ -42,7 +42,7 @@ Dois sites estáticos ligados ao **mesmo banco Supabase**:
 - O login de administrador e o de conferente são verificados no próprio navegador e as tabelas liberam acesso ao papel `anon`. Isso atende a um uso interno, mas qualquer pessoa com a URL e a chave consegue ler/gravar. Para endurecer, o próximo passo é migrar o login para o Supabase Auth e restringir as políticas RLS.
 - Ao alterar os HTML, aumente `VERSAO` em `sw.js` (ex.: `wheaton-v4`) para forçar a atualização nos aparelhos.
 
-## Novidades desta versão (v7)
+## Novidades desta versão (v9)
 - Removido do agendamento o aviso de horário operacional, capacidade, travas e antecedência (as regras continuam valendo no sistema) e o texto do rodapé.
 - Conferência Digital: o mesmo PDF de pedido não pode ser incluído mais de uma vez; quando o protocolo é finalizado, o PDF do pedido é excluído automaticamente.
 - O SQL cria a coluna `pdf_info` em `conf_romaneios` (guarda cliente/transportadora do pedido, que é excluído ao finalizar). Se o banco já existe, basta rodar o SQL de novo.
@@ -58,4 +58,4 @@ Dois sites estáticos ligados ao **mesmo banco Supabase**:
 - Layout para celular e tablet: textos, botões, abas, campos e tabelas maiores (bloco `ajuste-toque` no fim do `<head>` dos dois HTMLs; para ajustar o tamanho, mude os valores de `font-size` ali).
 - Fundo com a imagem Wheaton Logística em todas as telas (login, portal e conferente). O sistema escolhe sozinho a versão certa da imagem: `fundo-alto.jpg` (celular em pé), `fundo.jpg` (tablet em pé) e `fundo-largo.jpg` (computador e telas deitadas). Cartões e menus em vidro translúcido para leitura.
 - Para trocar a imagem no futuro, substitua os três arquivos `fundo*.jpg` mantendo os nomes.
-- Painel Operacional (administrador) mais enxuto: mostra por padrão apenas protocolos Solicitados e Confirmados, com dois indicadores e tabela de 5 colunas (Protocolo, Data/Horário, Transportadora, Placa, Status). Motorista, cliente e ordem continuam em "Detalhes" e na busca. O filtro "Ver todos os status" mostra também Chegou, Em Carregamento, Finalizado e Cancelado.
+- Painel Operacional (administrador): os painéis de status (Total, Solicitados, Confirmados, Chegaram, Em carregamento, Finalizados e Cancelados) aparecem sozinhos; a lista de protocolos fica escondida. Ao tocar num painel, abre a lista daquele status (tocar de novo fecha). O botão Exportar CSV fica sempre visível abaixo dos painéis. A tabela é enxuta: Protocolo, Data/Horário, Transportadora, Placa e Status; motorista, cliente e ordem continuam em "Detalhes" e na busca.

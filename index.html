@@ -593,10 +593,15 @@ footer{background:rgba(255,255,255,.86)!important;-webkit-backdrop-filter:blur(1
 }
 </style>
 <style id="painel-simples">
-.dashboard-grid.dashboard-simples{grid-template-columns:repeat(2,minmax(0,1fr));max-width:520px}
 .muted-hora{display:inline-block;margin-left:6px;padding:2px 9px;border-radius:999px;background:var(--blue-light);color:var(--blue-dark);font-weight:700;font-size:.9em}
 #dashboard .filters{display:grid;grid-template-columns:2fr 1fr 1.4fr auto;gap:12px;align-items:center}
 @media (max-width:760px){#dashboard .filters{grid-template-columns:1fr}}
+</style>
+<style id="kpi-clicavel">
+#dashboard .kpi[data-status]{cursor:pointer;transition:transform .15s,box-shadow .15s;-webkit-tap-highlight-color:transparent}
+#dashboard .kpi[data-status]:hover{transform:translateY(-2px)}
+#dashboard .kpi.kpi-ativo{outline:3px solid var(--blue);outline-offset:-1px}
+@media (min-width:1100px){#dashboard .dashboard-grid{grid-template-columns:repeat(7,minmax(0,1fr));gap:12px}#dashboard .kpi strong{font-size:28px}}
 </style>
 </head>
 
@@ -1237,30 +1242,104 @@ class="cancel-result">
 
 <section id="dashboard" class="page">
 
-<div class="dashboard-grid dashboard-simples">
+<div class="dashboard-grid">
 
-<div class="kpi">
+<div class="kpi" data-status="" role="button" tabindex="0">
+
+<span>
+TOTAL
+</span>
+
+<strong id="kpiTotal">
+0
+</strong>
+
+</div>
+
+
+<div class="kpi" data-status="Solicitado" role="button" tabindex="0">
+
 <span>
 SOLICITADOS
 </span>
+
 <strong id="kpiSolicitado">
 0
 </strong>
+
 </div>
 
-<div class="kpi green">
+
+<div class="kpi" data-status="Confirmado" role="button" tabindex="0">
+
 <span>
 CONFIRMADOS
 </span>
+
 <strong id="kpiConfirmado">
 0
 </strong>
+
+</div>
+
+
+<div class="kpi" data-status="Chegou" role="button" tabindex="0">
+
+<span>
+CHEGARAM
+</span>
+
+<strong id="kpiChegou">
+0
+</strong>
+
+</div>
+
+
+<div class="kpi orange" data-status="Em Carregamento" role="button" tabindex="0">
+
+<span>
+EM CARREGAMENTO
+</span>
+
+<strong id="kpiCarregando">
+0
+</strong>
+
+</div>
+
+
+<div class="kpi green" data-status="Finalizado" role="button" tabindex="0">
+
+<span>
+FINALIZADOS
+</span>
+
+<strong id="kpiFinalizado">
+0
+</strong>
+
+</div>
+
+
+<div class="kpi red" data-status="Cancelado" role="button" tabindex="0">
+
+<span>
+CANCELADOS
+</span>
+
+<strong id="kpiCancelado">
+0
+</strong>
+
 </div>
 
 </div>
 
 
-<div class="card">
+<div class="actions" style="justify-content:flex-start;margin:0 0 16px"><button class="btn btn-blue" onclick="exportarCSV()">EXPORTAR CSV</button></div>
+
+<div class="card" id="painelLista" style="display:none">
 
 <div class="card-header">
 
@@ -1269,7 +1348,7 @@ Painel Operacional
 </h2>
 
 <p>
-Coletas solicitadas e confirmadas.
+Controle de agendamentos e cancelamentos.
 </p>
 
 </div>
@@ -1296,7 +1375,7 @@ id="filtroStatus"
 onchange="renderTabela()">
 
 <option value="">
-Solicitados e confirmados
+Todos os status
 </option>
 
 <option>
@@ -1307,20 +1386,26 @@ Solicitado
 Confirmado
 </option>
 
-<option value="__todos">
-Ver todos os status
+<option>
+Chegou
+</option>
+
+<option>
+Em Carregamento
+</option>
+
+<option>
+Finalizado
+</option>
+
+<option>
+Cancelado
 </option>
 
 </select>
 
 
-<button
-class="btn btn-blue"
-onclick="exportarCSV()">
 
-EXPORTAR CSV
-
-</button>
 
 </div>
 
@@ -2669,7 +2754,7 @@ i.ordem
 
 &&
 
-(status==="__todos" || (!status ? (i.status==="Solicitado" || i.status==="Confirmado") : i.status===status))
+(!status || i.status===status)
 
 );
 
@@ -2771,11 +2856,34 @@ return d
 
 }
 
+
+function abrirListaPorStatus(card){
+  if(!exigirAdmin()) return;
+  const st=card.getAttribute("data-status")||"";
+  const lista=document.getElementById("painelLista");
+  const sel=document.getElementById("filtroStatus");
+  const aberto=lista.style.display!=="none" && card.classList.contains("kpi-ativo");
+  document.querySelectorAll("#dashboard .kpi").forEach(k=>k.classList.remove("kpi-ativo"));
+  if(aberto){ lista.style.display="none"; return; }
+  card.classList.add("kpi-ativo");
+  sel.value=st;
+  lista.style.display="block";
+  renderTabela();
+  lista.scrollIntoView({behavior:"smooth",block:"start"});
+}
+document.addEventListener("click",e=>{const k=e.target.closest&&e.target.closest("#dashboard .kpi[data-status]");if(k)abrirListaPorStatus(k);});
+document.addEventListener("keydown",e=>{if((e.key==="Enter"||e.key===" ")&&e.target.matches&&e.target.matches("#dashboard .kpi[data-status]")){e.preventDefault();abrirListaPorStatus(e.target);}});
+
 function atualizarKPIs(){
   const d=obterDados();
   const valores={
+    kpiTotal:d.length,
     kpiSolicitado:d.filter(i=>i.status==="Solicitado").length,
-    kpiConfirmado:d.filter(i=>i.status==="Confirmado").length
+    kpiConfirmado:d.filter(i=>i.status==="Confirmado").length,
+    kpiChegou:d.filter(i=>i.status==="Chegou").length,
+    kpiCarregando:d.filter(i=>i.status==="Em Carregamento").length,
+    kpiFinalizado:d.filter(i=>i.status==="Finalizado").length,
+    kpiCancelado:d.filter(i=>i.status==="Cancelado").length
   };
   Object.entries(valores).forEach(([id,v])=>{
     const el=document.getElementById(id);

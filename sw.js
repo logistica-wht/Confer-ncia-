@@ -1,5 +1,5 @@
 // Service worker: guarda só os arquivos estáticos. Dados do Supabase NUNCA são cacheados.
-const VERSAO = "wheaton-v7";
+const VERSAO = "wheaton-v9";
 const ARQUIVOS = ["./", "./index.html", "./conferente.html", "./config.js",
   "./manifest.webmanifest", "./conferente.webmanifest", "./icon-192.png", "./icon-512.png",
   "./fundo.jpg", "./fundo-alto.jpg", "./fundo-largo.jpg"];
